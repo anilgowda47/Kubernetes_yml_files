@@ -313,3 +313,342 @@ kubectl get nodes
 clear
 kubectl get nodes
 kubectl describe node ip-172-31-12-76 
+git push -u origin main
+git pull origin main --rebase
+git push -u origin main
+git status
+git commit -m "Resolve merge and sync with remote"
+git push -u origin main
+git restore .bash_history
+kubectl get nodes
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl get nodes
+ls
+vi pod.yml 
+vi nginix-dep.yml 
+vi jenkins-dep.yml 
+vi nginix-dep.yml 
+vi nginix-pod.yml
+vi nginix1.yml
+kubectl -f nginix1.yml
+kubectl apply -f nginix1.yml
+kubectl get pods -o wide
+kubectl exec -it hostpath-example -- /bin/bash
+ls
+vi nginix1.yml 
+vi pv.yml
+kubectl apply -f pv.yml
+kubectl get pv
+kubectl get pv -o wide
+vi pvc.yml
+kubectl apply -f pvc.yml
+kubectl get pvc
+kubectl get pv
+vi pvcpod.yml
+kubectl apply -f pvcpod.yml
+kubectl get pods
+kubectl get pods -o wide
+kubectl get pods -A
+helm repo add aws-ebs-csi-driver https://kubernetes-sigs.github.io/aws-ebs-csi-driver
+helm repo update
+helm install aws-ebs-csi-driver aws-ebs-csi-driver/aws-ebs-csi-driver   -n kube-system --create-namespace
+kubectl get pods -A
+vi ebs-sc.yaml
+kubectl apply -f ebs-sc.yaml
+vi ebs-test-pvc.yaml
+kubectl apply -f ebs-test-pvc.yaml
+kubectl get pvc
+vi ebs-test-pod
+kubectl apply -f ebs-test-pod
+kubectl get pvc
+kubectl delete ebs-test-pod
+kubectl get pv
+kubectl delete my-pv
+kubectl delete pod ebs-test-pod
+kubectl get pods -o wide
+kubectl delete -f ebs-test-pvc
+kubectl delete -f ebs ebs-test-pvc
+ls
+kubectl delete -f ebs ebs-test-pvc.yaml
+kubectl delete -f ebs-test-pvc.yaml
+kubectl get nodes
+export KUBECONFIG=/etc/kubernetes/admin.conf~
+clear
+kubectl get nodes
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl get nodes
+clear
+kubectl get nodes
+vi staticebs.yml
+kubectl delete pods --all
+kubectl apply -f staticebs.yml
+kubectl delete pods --all --all-namespaces
+kubectl apply -f staticebs.yml
+kubectl delete deployment jenkins-deployment
+kubectl apply -f staticebs.yml
+kubectl get pv
+kubectl get pvc
+kbectl get pods
+kubectl get pods
+ls
+vi jenkins-dep.yml 
+clear
+kubectl get nodes
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl get nodes
+kubectl get pods -o wide
+ls
+kubectl delete -f staticebs.yml 
+kubectl apply -f staticebs.yml 
+kubectl get pods -o wide
+kubectl get pvc
+kubectl get pv
+kubectl describe pod jenkins-deployment-8589cc9f58-c5zt7
+kubectl get nodes --show-labels
+kubectl get pods -o wide
+vi staticebs.yml 
+cat staticebs.yml 
+vi staticebs.yml 
+kubectl delete deployment jenkins-deployment
+kubectl delete -f staticebs.yml 
+kubectl apply -f staticebs.yml
+vi staticebs.yml 
+kubectl delete -f staticebs.yml 
+vi staticebs.yml 
+kubectl apply -f staticebs.yml 
+kubectl delete pods --all
+kubectl delete -f staticebs.yml 
+kubectl apply -f staticebs.yml 
+kubectl get pods
+kubectl get nodes
+vi staticebs.yml 
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl get nodes
+kubectl delete -f staticebs.yml 
+kubectl apply -f staticebs.yml 
+kubectl get pods
+kubectl describe pod jenkins-deployment-575dc66f47-4phnk
+kubectl get nodes --show-labels
+kubectl label node ip-172-31-12-76 env=dev
+kubectl get nodes --show-labels
+kubectl get pods -o wide -w
+kubectl get pods -o wide
+kubectl describe pod jenkins-deployment-575dc66f47-4phnk
+vi staticebs.yml 
+kubectl delete -f staticebs.yml
+kubectl apply -f staticebs.yml
+kubectl get pods -o wide
+vi staticebs.yml 
+kubectl get pods -o wide
+kubectl get pods -A
+vi defs.yml
+kubectl apply -f  defs.yml
+kubectl delete -f  defs.yml
+vi defs.yml
+kubectl apply -f  defs.yml
+kubectl get pods
+kubectl describe pod -l app=jenkins
+kubectl get pvc
+kubectl get pods -n kube-system | grep efs
+kubectl apply -k "github.com/kubernetes-sigs/aws-efs-csi-driver/deploy/kubernetes/overlays/stable/?ref=master"
+kubectl get pods -n kube-system | grep efs
+kubectl describe pod -n kube-system efs-csi-controller-6fc66cd87d-9kbmp
+kubectl get pods -n kube-system | grep efs
+kubectl get pvc
+kubectl describe pvc efs-jenkins-pvc
+kubectl delete pod -n kube-system -l app=efs-csi-controller
+kubectl delete pod -n kube-system -l app=efs-csi-node
+kubectl get pods -n kube-system | grep efs
+kubectl get pvc
+curl http://169.254.169.254/latest/meta-data/iam/security-credentials/
+kubectl delete pod -n kube-system -l app=efs-csi-controller
+kubectl delete pod -n kube-system -l app=efs-csi-node
+kubectl get pvc
+vi configmap.yml
+kubectl apply -f congfigmap.yml
+vi configmap.yml 
+kubectl apply -f configmap.yml 
+kubectl get pods
+kubectl get nodes
+ls /etc/kubernetes/admin.conf
+export KUBECONFIG=/etc/kubernetes/admin.conf
+clear
+kubectl get nods
+kubectl get nodes
+kubectly apply -f configmap.yml 
+kubectl apply -f configmap.yml 
+kubectl get configmap
+kubectl get cm app-config -o yaml
+kubectl get cm app-config -o jason
+kubectl get cm app-config -o json
+vi cm-pod.yml
+kubectly apply -f cm-pod.yml 
+kubectl apply -f cm-pod.yml 
+kubectl get pods
+df -h
+kubectl describe node
+kubectl get deploy
+kubectl describe deployment jenkins-deployment
+kubectl get nodes --show-labels
+kubectl delete pod --all
+kubectl get pods
+kubectl describe node ip-172-31-12-76
+kubectl delete deployment jenkins-efs
+kubectl get pods
+kubectl describe pod jenkins-deployment-575dc66f47-cjvcz
+kubectl delete pod jenkins-deployment-575dc66f47-cjvcz
+kubectl get pods -w
+kubectl get pods
+kubectl delete pod jenkins-deployment-575dc66f47-8j84c
+kubectl get pods -w
+kubectl get pods
+kubectl apply -f configmap.yml 
+kubectl get pods
+kubectl apply -f cm-pod.yml 
+kubectl get pods
+kubectl exec -it configmap-env-pod -- /bin/bash
+vi configmap.yml 
+vi cm-pod.yml 
+kubectl delete -f cm-pod.yml 
+kubectl apply -f cm-pod.yml 
+vi cm-pod.yml 
+kubectl apply -f cm-pod.yml 
+kubectl get pods
+kubectl exec -it configmap-env-pod -- /bin/bash
+kubectl apply -f configmap.yml 
+kubectl exec -it configmap-env-pod -- /bin/bash
+kubectl delete pods --all
+kubectl get pods
+kubectl delete deployment jenkins
+kubectl get deployments
+kubectl delete deployment jenkins-deployment
+kubectl get pods
+kubectl delete ns n8n
+kubectl get pods -A
+vi cm-pod.yml 
+kubectl get nodes
+export KUBECONFIG=/etc/kubernetes/admin.conf
+kubectl get nodes
+kubectl apply -f cm-pod.yml 
+kubectl get pods
+kubectl exec -it cm-pod.yml configmap-env-pod-56684bbc44-9n8g7 -- /bin/bash
+kubectl exec -it configmap-env-pod-56684bbc44-9n8g7 -- /bin/bash
+kubectl edit cm app-config
+kubectl exec -it configmap-env-pod-56684bbc44-9n8g7 -- /bin/bash
+ls
+vi file.txt
+kubectl create configmap my-config --from-file.txt
+kubectl create configmap my-config --from-file=file.txt
+kubectl get cm
+kubectl get cm my-config -o yaml
+echo "anil" | base64
+echo YW5pbAo= | base64 -d
+kubectl create secret generic my-secret   --from-literal=DB_PASSWORD=supersecret   --from-literal=API_KEY=abc123
+kubectl get secrets
+kubectl get secrets my-seceret -o yamal
+kubectl get secrets my-secret -o yamal
+kubectl get secrets my-secret -o yml
+kubectl get secrets my-secret -o yaml
+echo c3VwZXJzZWNyZXQ= | base64 -d
+kubectl get nodes
+ls /etc/kubernetes/admin.conf
+rm -rf $HOME/.kube
+mkdir -p $HOME/.kube
+cp /etc/kubernetes/admin.conf $HOME/.kube/config
+chown $(id -u):$(id -g) $HOME/.kube/config
+kubectl get nodes
+kubectl describe node ip-172-31-12-76
+kubectl get nodes
+kubeadm reset -f
+rm -rf /etc/cni/net.d
+rm -rf /var/lib/cni
+rm -rf /var/lib/kubelet/*
+systemctl restart containerd
+systemctl restart kubelet
+clear
+kubectl get nodes
+systemctl status kubelet
+crictl ps | grep kube
+journalctl -xeu kubelet | tail -50
+kubeadm init phase kubelet-start
+systemctl daemon-reload
+systemctl restart kubelet
+ss -tulnp | grep 6443
+kubectl get nodes
+ls /etc/kubernetes/manifests/
+kubeadm init phase etcd local
+kubeadm init phase control-plane all
+systemctl restart kubelet
+ss -tulnp | grep 6443
+kubectl get nodes
+kubeadm init phase etcd local
+kubeadm init phase control-plane all
+systemctl restart kubelet
+ss -tulnp | grep 6443
+ls /etc/kubernetes/manifests/
+crictl --runtime-endpoint unix:///run/containerd/containerd.sock ps -a
+kubeadm reset -f
+rm -rf /etc/cni/net.d
+rm -rf $HOME/.kube
+systemctl restart containerd
+kubeadm init --pod-network-cidr=192.168.0.0/16
+mkdir -p $HOME/.kube
+cp /etc/kubernetes/admin.conf $HOME/.kube/config
+chown $(id -u):$(id -g) $HOME/.kube/config
+kubectl apply -f https://docs.projectcalico.org/manifests/calico.yaml
+kubectl get nodes
+kubeadm token create --print-join-command
+kubectl get nodes
+clear
+kubectl get secrets
+ls
+kubectl get sc
+ls
+kubectl apply -f ebs-sc.yaml
+kubectl get sc
+kubectl get nodes
+ls
+kubectl create secret generic postgres-secret   --from-literal=POSTGRES_PASSWORD=mysecurepassword
+vi postgress-pod.yml
+kubectl apply -f postgress-pod.yml 
+vi postgress-pod.yml
+kubectl apply -f postgress-pod.yml 
+kubectl get pods
+vi statefulset.yml
+vi apply -f statefulset.yml
+vi statefulset.yml
+kubectl apply -f statefulset.yml
+vi statefulset.yml
+kubectl apply -f statefulset.yml
+kubectl get svc
+kubectl get pods
+vi statefulset.yml
+kubectl get pvc
+kubectl get storageclass
+kubectl describe pod web-0
+kubectl get pods -n kube-system | grep ebs
+kubectl apply -k "github.com/kubernetes-sigs/aws-ebs-csi-driver/deploy/kubernetes/overlays/stable/?ref=master"
+kubectl get pods -n kube-system
+kubectl get pvc
+kubectl get pods
+kubectl get pvc
+kubectl delete pod web-1
+kubectl get pods
+kubectl get svc
+kubectl create ns devops-ns
+kubectl describe ns devops-ns
+kubectl top pod
+vi limitrange.yml
+kubectl apply -f limitrange.yml
+kubectl get pods
+kubectl get limitrange
+kubectl describe ns default
+kubectl get pods
+kubectl describe postgres-pod 
+kubectl describe web-0
+vi gauranteed-pod.yml
+kubectl apply -f gauranteed-pod.yml
+kubectl get pods
+kubectl decribe pod postgres-pod 
+kubectl describe pod postgres-pod 
+kubectl describe pod guaranteed-pod

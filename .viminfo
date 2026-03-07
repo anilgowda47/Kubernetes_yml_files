@@ -12,13 +12,23 @@
 ~h
 # Command Line History (newest to oldest):
 :wq!
-|2,0,1772474997,,"wq!"
+|2,0,1772819377,,"wq!"
 :set nonu
-|2,0,1772474986,,"set nonu"
+|2,0,1772732943,,"set nonu"
+:1,16d
+|2,0,1772732937,,"1,16d"
+:se nu
+|2,0,1772732929,,"se nu"
+:1,72d
+|2,0,1772626976,,"1,72d"
+:set nu
+|2,0,1772626967,,"set nu"
+:q!
+|2,0,1772626287,,"q!"
+:1,58d
+|2,0,1772625601,,"1,58d"
 :1,36d
 |2,0,1772474979,,"1,36d"
-:set nu
-|2,0,1772474968,,"set nu"
 :1,20d
 |2,0,1772465277,,"1,20d"
 
@@ -32,6 +42,131 @@
 
 # Registers:
 ""1	LINE	0
+	apiVersion: apps/v1
+	kind: Deployment
+	metadata:
+	  name: configmap-env-pod
+	spec:
+	  repli
+	  containers:
+	  - name: app
+	    image: nginx
+	    volumeMounts:
+	    - name: app-config
+	      mountPath: /etc/config
+	  volumes:
+	  - name: app-config
+	    configMap:
+	      name: app-confiig
+|3,1,1,1,16,0,1772732937,"apiVersion: apps/v1","kind: Deployment","metadata:","  name: configmap-env-pod","spec:","  repli","  containers:","  - name: app","    image: nginx","    volumeMounts:","    - name: app-config","      mountPath: /etc/config","  volumes:","  - name: app-config","    configMap:","      name: app-confiig"
+"2	LINE	0
+	apiVersion: v1
+	kind: PersistentVolume
+	metadata:
+	  name: ebs-static-pv
+	spec:
+	  capacity:
+	    storage: 10Gi
+	  volumeMode: Filesystem
+	  accessModes:
+	    - ReadWriteOnce
+	  persistentVolumeReclaimPolicy: Retain
+	  csi:
+	    driver: ebs.csi.aws.com
+	    volumeHandle: vol-04a11e9903953af68
+	    fsType: ext4
+	
+	
+	---
+	apiVersion: v1
+	kind: PersistentVolumeClaim
+	metadata:
+	  name: ebs-static-pvc
+	spec:
+	  accessModes:
+	    - ReadWriteOnce
+	  resources:
+	    requests:
+	      storage: 5Gi
+	  volumeName: ebs-static-pv
+	
+	---
+	apiVersion: apps/v1
+	kind: Deployment
+	
+	metadata:
+	  name: jenkins-deployment
+	
+	spec:
+	  replicas: 1
+	
+	  strategy:
+	    type: RollingUpdate
+	    rollingUpdate:
+	      maxSurge: 1
+	      maxUnavailable: 1
+	
+	  selector:
+	    matchLabels:
+	      app: jenkins
+	
+|3,0,2,1,50,0,1772626976,"apiVersion: v1","kind: PersistentVolume","metadata:","  name: ebs-static-pv","spec:","  capacity:","    storage: 10Gi","  volumeMode: Filesystem","  accessModes:","    - ReadWriteOnce","  persistentVolumeReclaimPolicy: Retain","  csi:","    driver: ebs.csi.aws.com","    volumeHandle: vol-04a11e9903953af68","    fsType: ext4","","","---","apiVersion: v1","kind: PersistentVolumeClaim","metadata:","  name: ebs-static-pvc","spec:",>16
+|<"  accessModes:","    - ReadWriteOnce","  resources:","    requests:","      storage: 5Gi","  volumeName: ebs-static-pv","","---","apiVersion: apps/v1","kind: Deployment","","metadata:","  name: jenkins-deployment","","spec:","  replicas: 1","","  strategy:","    type: RollingUpdate","    rollingUpdate:","      maxSurge: 1","      maxUnavailable: 1","","  selector:","    matchLabels:","      app: jenkins",""
+"3	LINE	0
+	apiVersion: v1
+	kind: PersistentVolume
+	metadata:
+	  name: ebs-static-pv
+	spec:
+	  capacity:
+	    storage: 10Gi
+	  volumeMode: Filesystem
+	  accessModes:
+	    - ReadWriteOnce
+	  persistentVolumeReclaimPolicy: Retain
+	  csi:
+	    driver: ebs.csi.aws.com
+	    volumeHandle: vol-04a11e9903953af68
+	    fsType: ext4
+	
+	---
+	apiVersion: v1
+	kind: PersistentVolumeClaim
+	metadata:
+	  name: ebs-static-pvc
+	spec:
+	  accessModes:
+	    - ReadWriteOnce
+	  resources:
+	    requests:
+	      storage: 5Gi
+	  volumeName: ebs-static-pv
+	
+	---
+	apiVersion: apps/v1
+	kind: Deployment
+	metadata:
+	  name: jenkins-deployment
+	  labels:
+	    app: jenkins
+	spec:
+	  replicas: 1
+	  selector:
+	    matchLabels:
+	      app: jenkins
+	  template:
+	    metadata:
+	      labels:
+	        app: jenkins
+	    spec:
+	      containers:
+	      - name: jenkins
+	        image: jenkins/jenkins:lts
+	        ports:
+|3,0,3,1,50,0,1772625601,"apiVersion: v1","kind: PersistentVolume","metadata:","  name: ebs-static-pv","spec:","  capacity:","    storage: 10Gi","  volumeMode: Filesystem","  accessModes:","    - ReadWriteOnce","  persistentVolumeReclaimPolicy: Retain","  csi:","    driver: ebs.csi.aws.com","    volumeHandle: vol-04a11e9903953af68","    fsType: ext4","","---","apiVersion: v1","kind: PersistentVolumeClaim","metadata:","  name: ebs-static-pvc","spec:",>16
+|<"  accessModes:","    - ReadWriteOnce","  resources:","    requests:","      storage: 5Gi","  volumeName: ebs-static-pv","","---","apiVersion: apps/v1","kind: Deployment","metadata:","  name: jenkins-deployment","  labels:","    app: jenkins","spec:","  replicas: 1","  selector:","    matchLabels:","      app: jenkins","  template:","    metadata:","      labels:","        app: jenkins","    spec:","      containers:","      - name: jenkins","        image: jenkins/jenkins:lts",>16
+|<"        ports:"
+"4	LINE	0
 	apiVersion: apps/v1
 	kind: Deployment
 	metadata:
@@ -68,9 +203,9 @@
 	               - small
 	               - big
 	               - large
-|3,1,1,1,36,0,1772474979,"apiVersion: apps/v1","kind: Deployment","metadata:","  name: jenkins-deployment","spec:","  replicas: 4","","  strategy:","    type: RollingUpdate","    rollingUpdate:","      maxSurge: 2","      maxUnavailable: 1","","  selector:","    matchLabels:","      my-pod: webapp","","  template:","    metadata:","      labels:","        my-pod: webapp","    spec:","      containers:","        - name: jenkins",>41
+|3,0,4,1,36,0,1772474979,"apiVersion: apps/v1","kind: Deployment","metadata:","  name: jenkins-deployment","spec:","  replicas: 4","","  strategy:","    type: RollingUpdate","    rollingUpdate:","      maxSurge: 2","      maxUnavailable: 1","","  selector:","    matchLabels:","      my-pod: webapp","","  template:","    metadata:","      labels:","        my-pod: webapp","    spec:","      containers:","        - name: jenkins",>41
 |<"          image: jenkins/jenkins:alpine","      affinity:","        nodeAffinity:","         requiredDuringSchedulingIgnoredDuringExecution:","           nodeSelectorTerms:","             - matchExpressions:","             - key: size","               operator: In","               values: ","               - small","               - big","               - large"
-"2	LINE	0
+"5	LINE	0
 	apiVersion: apps/v1
 	kind: DaemonSet
 	metadata:
@@ -91,237 +226,337 @@
 	          image: nginx:1.25
 	          ports:
 	            - containerPort: 80
-|3,0,2,1,20,0,1772465277,"apiVersion: apps/v1","kind: DaemonSet","metadata:","  name: nginx-daemonset","  labels:","    app: nginx","spec:","  selector:","    matchLabels:","      app: nginx","  template:","    metadata:","      labels:","        app: nginx","    spec:","      containers:","        - name: nginx","          image: nginx:1.25","          ports:","            - containerPort: 80"
+|3,0,5,1,20,0,1772465277,"apiVersion: apps/v1","kind: DaemonSet","metadata:","  name: nginx-daemonset","  labels:","    app: nginx","spec:","  selector:","    matchLabels:","      app: nginx","  template:","    metadata:","      labels:","        app: nginx","    spec:","      containers:","        - name: nginx","          image: nginx:1.25","          ports:","            - containerPort: 80"
 
 # File marks:
-'0  1  18  ~/jenkins-dep.yml
-|4,48,1,18,1772474997,"~/jenkins-dep.yml"
-'1  1  18  ~/jenkins-dep.yml
-|4,49,1,18,1772474891,"~/jenkins-dep.yml"
-'2  1  21  ~/jenkins-dep.yml
-|4,50,1,21,1772474755,"~/jenkins-dep.yml"
-'3  1  21  ~/jenkins-dep.yml
-|4,51,1,21,1772474755,"~/jenkins-dep.yml"
-'4  36  21  ~/jenkins-dep.yml
-|4,52,36,21,1772474755,"~/jenkins-dep.yml"
-'5  36  21  ~/jenkins-dep.yml
-|4,53,36,21,1772474755,"~/jenkins-dep.yml"
-'6  1  26  ~/jenkins-dep.yml
-|4,54,1,26,1772473278,"~/jenkins-dep.yml"
-'7  1  6  ~/jenkins-dep.yml
-|4,55,1,6,1772473278,"~/jenkins-dep.yml"
-'8  1  26  ~/jenkins-dep.yml
-|4,56,1,26,1772473278,"~/jenkins-dep.yml"
-'9  1  6  ~/jenkins-dep.yml
-|4,57,1,6,1772473278,"~/jenkins-dep.yml"
+'0  1  13  ~/gauranteed-pod.yml
+|4,48,1,13,1772819377,"~/gauranteed-pod.yml"
+'1  1  0  ~/limitrange.yml
+|4,49,1,0,1772818657,"~/limitrange.yml"
+'2  49  10  ~/statefulset.yml
+|4,50,49,10,1772817355,"~/statefulset.yml"
+'3  1  10  ~/statefulset.yml
+|4,51,1,10,1772815366,"~/statefulset.yml"
+'4  1  10  ~/statefulset.yml
+|4,52,1,10,1772815366,"~/statefulset.yml"
+'5  1  12  ~/statefulset.yml
+|4,53,1,12,1772815304,"~/statefulset.yml"
+'6  1  12  ~/statefulset.yml
+|4,54,1,12,1772815304,"~/statefulset.yml"
+'7  1  0  ~/apply
+|4,55,1,0,1772815282,"~/apply"
+'8  1  12  ~/statefulset.yml
+|4,56,1,12,1772815264,"~/statefulset.yml"
+'9  1  12  ~/statefulset.yml
+|4,57,1,12,1772815264,"~/statefulset.yml"
 
 # Jumplist (newest first):
--'  1  18  ~/jenkins-dep.yml
-|4,39,1,18,1772474997,"~/jenkins-dep.yml"
--'  1  18  ~/jenkins-dep.yml
-|4,39,1,18,1772474891,"~/jenkins-dep.yml"
--'  36  21  ~/jenkins-dep.yml
-|4,39,36,21,1772474873,"~/jenkins-dep.yml"
--'  36  21  ~/jenkins-dep.yml
-|4,39,36,21,1772474755,"~/jenkins-dep.yml"
--'  26  26  ~/jenkins-dep.yml
-|4,39,26,26,1772474200,"~/jenkins-dep.yml"
--'  26  26  ~/jenkins-dep.yml
-|4,39,26,26,1772474200,"~/jenkins-dep.yml"
--'  27  6  ~/jenkins-dep.yml
-|4,39,27,6,1772473278,"~/jenkins-dep.yml"
--'  27  6  ~/jenkins-dep.yml
-|4,39,27,6,1772473278,"~/jenkins-dep.yml"
--'  1  0  ~/jenkins-dep.yml
-|4,39,1,0,1772473077,"~/jenkins-dep.yml"
--'  1  0  ~/jenkins-dep.yml
-|4,39,1,0,1772473077,"~/jenkins-dep.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  1  11  ~/tomcat-app.yml
-|4,39,1,11,1772473056,"~/tomcat-app.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  24  30  ~/nginix-dep.yml
-|4,39,24,30,1772473037,"~/nginix-dep.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
--'  21  27  ~/daemonst.yml
-|4,39,21,27,1772471540,"~/daemonst.yml"
+-'  1  13  ~/gauranteed-pod.yml
+|4,39,1,13,1772819377,"~/gauranteed-pod.yml"
+-'  1  0  ~/limitrange.yml
+|4,39,1,0,1772818657,"~/limitrange.yml"
+-'  1  0  ~/limitrange.yml
+|4,39,1,0,1772818657,"~/limitrange.yml"
+-'  49  10  ~/statefulset.yml
+|4,39,49,10,1772817355,"~/statefulset.yml"
+-'  49  10  ~/statefulset.yml
+|4,39,49,10,1772817355,"~/statefulset.yml"
+-'  49  10  ~/statefulset.yml
+|4,39,49,10,1772817355,"~/statefulset.yml"
+-'  49  10  ~/statefulset.yml
+|4,39,49,10,1772817355,"~/statefulset.yml"
+-'  1  10  ~/statefulset.yml
+|4,39,1,10,1772817275,"~/statefulset.yml"
+-'  1  10  ~/statefulset.yml
+|4,39,1,10,1772817275,"~/statefulset.yml"
+-'  1  10  ~/statefulset.yml
+|4,39,1,10,1772817275,"~/statefulset.yml"
+-'  1  10  ~/statefulset.yml
+|4,39,1,10,1772817275,"~/statefulset.yml"
+-'  1  10  ~/statefulset.yml
+|4,39,1,10,1772815366,"~/statefulset.yml"
+-'  1  10  ~/statefulset.yml
+|4,39,1,10,1772815366,"~/statefulset.yml"
+-'  1  10  ~/statefulset.yml
+|4,39,1,10,1772815366,"~/statefulset.yml"
+-'  1  10  ~/statefulset.yml
+|4,39,1,10,1772815366,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815304,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815304,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815304,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815304,"~/statefulset.yml"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  0  ~/apply
+|4,39,1,0,1772815282,"~/apply"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815264,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815264,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815264,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815264,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815264,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815264,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815264,"~/statefulset.yml"
+-'  1  12  ~/statefulset.yml
+|4,39,1,12,1772815264,"~/statefulset.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
+-'  16  31  ~/postgress-pod.yml
+|4,39,16,31,1772814119,"~/postgress-pod.yml"
 
 # History of marks within files (newest to oldest):
 
-> ~/jenkins-dep.yml
-	*	1772474994	0
+> ~/gauranteed-pod.yml
+	*	1772819375	0
+	"	1	13
+	^	15	23
+	.	15	22
+	+	15	22
+
+> ~/limitrange.yml
+	*	1772818655	0
+	"	1	0
+	^	1	0
+	.	15	19
+	+	15	19
+
+> ~/statefulset.yml
+	*	1772817353	0
+	"	49	10
+	^	1	1
+	.	1	0
+	+	49	21
+	+	46	24
+	+	1	0
+
+> ~/apply
+	*	1772815279	0
+	"	1	0
+
+> ~/postgress-pod.yml
+	*	1772814116	0
+	"	16	31
+	^	16	32
+	.	16	31
+	+	1	278
+	+	16	31
+
+> ~/file.txt
+	*	1772734336	0
+	"	1	354
+	^	1	355
+	.	1	354
+	+	1	354
+
+> /tmp/kubectl-edit-66622907.yaml
+	*	1772733930	0
+	"	14	11
+	^	14	12
+	.	14	11
+	+	10	13
+	+	14	11
+
+> ~/cm-pod.yml
+	*	1772733525	0
 	"	1	18
+	^	1	19
+	.	34	27
+	+	1	206
+	+	1	185
+	+	1	223
+	+	1	246
+	+	1	174
+	+	1	21
+	+	1	15
+	+	1	16
+	+	1	19
+	+	1	411
+	+	34	27
+
+> ~/configmap.yml
+	*	1772724659	0
+	"	9	1
+	^	9	2
+	.	9	2
+	+	8	18
+	+	11	12
+	+	9	2
+
+> ~/defs.yml
+	*	1772629858	0
+	"	1	28
+	^	1	29
+	.	8	35
+	+	66	35
+	+	8	35
+
+> ~/staticebs.yml
+	*	1772628408	0
+	"	73	13
+	^	1	14
+	.	14	38
+	+	1	15
+	+	1	38
+	+	1	16
+	+	1	19
+	+	1	502
+	+	110	35
+	+	1	36
+	+	1	14
+	+	73	34
+	+	14	38
+
+> ~/jenkins-dep.yml
+	*	1772621469	0
+	"	38	15
 	^	1	19
 	.	38	28
 	+	1	37
@@ -341,20 +576,82 @@
 	+	1	19
 	+	38	28
 
+> ~/ebs-test-pod
+	*	1772547491	0
+	"	15	28
+	^	15	29
+	.	15	28
+	+	15	28
+
+> ~/ebs-test-pvc.yaml
+	*	1772547346	0
+	"	11	17
+	^	11	18
+	.	11	17
+	+	11	17
+
+> ~/ebs-sc.yaml
+	*	1772547202	0
+	"	11	18
+	^	11	19
+	.	11	18
+	+	11	18
+
+> ~/pvcpod.yml
+	*	1772546337	0
+	"	15	22
+	^	15	23
+	.	15	22
+	+	15	22
+
+> ~/pvc.yml
+	*	1772545962	0
+	"	10	17
+	^	10	18
+	.	10	17
+	+	10	17
+
+> ~/pv.yml
+	*	1772545807	0
+	"	12	18
+	^	12	19
+	.	12	18
+	+	12	18
+
+> ~/nginix1.yml
+	*	1772545788	0
+	"	16	30
+	^	16	31
+	.	16	30
+	+	16	30
+
+> ~/nginix-pod.yml
+	*	1772544662	0
+	"	1	0
+
+> ~/nginix-dep.yml
+	*	1772544381	0
+	"	24	30
+	^	24	31
+	.	24	31
+	+	1	276
+	+	24	31
+
+> ~/pod.yml
+	*	1772544262	0
+	"	10	5
+	^	10	6
+	.	10	6
+	+	10	171
+	+	5	16
+	+	10	6
+
 > ~/tomcat-app.yml
 	*	1772473054	0
 	"	1	11
 	^	16	27
 	.	16	26
 	+	16	26
-
-> ~/nginix-dep.yml
-	*	1772473035	0
-	"	24	30
-	^	24	31
-	.	24	31
-	+	1	276
-	+	24	31
 
 > ~/daemonst.yml
 	*	1772471537	0
@@ -391,15 +688,6 @@
 	+	1	250
 	+	19	30
 	+	17	33
-
-> ~/pod.yml
-	*	1772216161	0
-	"	10	5
-	^	10	6
-	.	10	6
-	+	10	171
-	+	5	16
-	+	10	6
 
 > ~/external.yml
 	*	1772136139	0

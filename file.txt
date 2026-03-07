@@ -1,0 +1,1 @@
+Java is a high-level, class-based, object-oriented programming language designed to have as few implementation dependencies as possible. Known for its "Write Once, Run Anywhere" (WORA) capability, compiled Java code runs on any device supporting the Java Virtual Machine (JVM), making it popular for enterprise software, Android apps, and web applications
